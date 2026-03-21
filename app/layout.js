@@ -1,7 +1,17 @@
 import Logo from "./_components/Logo"
 import Navigation from "./_components/Navigation"
 
+import { Josefin_Sans } from "next/font/google"
+
+const josefinSans = Josefin_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-josefin-sans",
+  weight: ["400", "500", "600", "700"],
+})
+
 import "./_styles/globals.css"
+import Header from "./_components/Header"
 
 export const metadata = {
   title: {
@@ -14,18 +24,15 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="bg-blue-800 text-gray-50 min-h-screen">
-        <header>
-          <Logo />
-          <Navigation />
-        </header>
-        <main>
+      <body className={`${josefinSans.className} antialiased relative bg-primary-950 text-gray-50 min-h-screen flex flex-col`}>
+        <Header />
+        <div className="flex-1 px-8 py-12">
 
-          {children}
-        </main>
-        <footer>
-          We're here
-        </footer>
+          <main className="max-w-7xl mx-auto">
+
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   )
