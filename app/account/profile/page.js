@@ -1,5 +1,10 @@
 import SelectCountry from "@/app/_components/SelectCountry";
 
+
+export const metatdata = {
+  title: "Profile"
+}
+
 export default function Page() {
   // CHANGE
   const countryFlag = "pt.jpg";

@@ -26,9 +26,9 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${josefinSans.className} antialiased relative bg-primary-950 text-gray-50 min-h-screen flex flex-col`}>
         <Header />
-        <div className="flex-1 px-8 py-12">
+        <div className="flex-1 grid px-8 py-12">
 
-          <main className="max-w-7xl mx-auto">
+          <main className="max-w-7xl mx-auto w-full">
 
             {children}
           </main>

@@ -1,5 +1,10 @@
 import ReservationCard from "@/app/_components/ReservationCard";
 
+
+export const metatdata = {
+  title: "Reservations"
+}
+
 export default function Page() {
   // CHANGE
   const bookings = [];
