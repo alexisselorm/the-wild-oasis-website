@@ -6,9 +6,10 @@ export const metadata = {
 
 const page = () => {
   return (
-    <div>
-      Account
-    </div>
+    <h2 className="font-semibold text-2xl text-accent-400 mb-7">
+      Welcome Gee
+    </h2>
+
   );
 };
 
