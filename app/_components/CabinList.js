@@ -4,7 +4,7 @@ import CabinCard from "./CabinCard";
 const CabinList = async () => {
 
   const cabins = await getCabins();
-  console.log(cabins);
+
 
   if (cabins.length === 0) {
     return (
