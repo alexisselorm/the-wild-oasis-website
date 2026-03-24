@@ -1,9 +1,8 @@
+const { default: Spinner } = require("./_components/Spinner")
 
 const Loading = () => {
   return (
-    <p>
-      loading DATA 
-    </p>
+    <Spinner />
   );
 };
 
