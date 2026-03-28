@@ -1,6 +1,8 @@
 "use server"
 
-import { signIn, signOut } from "./auth"
+import { revalidatePath } from "next/cache"
+import { auth, signIn, signOut } from "./auth"
+import { updateGuest } from "./data-service"
 
 export async function signInAction() {
   await signIn("google", { redirectTo: "/account" })
@@ -8,4 +10,26 @@ export async function signInAction() {
 
 export async function signOutAction() {
   await signOut({ redirectTo: "/" })
+}
+
+
+export async function updateProfileAction(formData) {
+  const session = await auth()
+  if (!session) {
+    throw new Error("User not authenticated")
+  }
+
+  const { name, email, nationalID, nationality: formNation } = Object.fromEntries(formData)
+
+  const [nationality, countryFlag] = formNation.split("%")
+
+  if (!/^[a-zA-Z0-9]{6,12}$/.test(nationalID)) {
+    throw new Error("National ID must be alphanumeric and between 6 to 12 characters.")
+  }
+
+  const updateData = { nationality, countryFlag, nationalID }
+
+  await updateGuest(session.user.id, updateData)
+
+  revalidatePath("/account/profile")
 }
