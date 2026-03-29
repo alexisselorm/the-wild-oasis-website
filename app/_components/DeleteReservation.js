@@ -5,13 +5,13 @@ import { deleteReservationAction } from "../_lib/actions";
 import { TrashIcon } from '@heroicons/react/24/solid';
 import Spinner from "./Spinner";
 
-function DeleteReservation({ bookingId }) {
+function DeleteReservation({ bookingId, onDelete }) {
   const [isPending, startTransition] = useTransition();
 
   const handleDelete = () => {
     if (confirm('Are you sure you want to delete this reservation?')) {
       startTransition(() => {
-        deleteReservationAction(bookingId);
+        onDelete(bookingId);
       });
     }
 

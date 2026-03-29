@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache"
 import { auth, signIn, signOut } from "./auth"
-import { deleteBooking, getBookings, updateGuest } from "./data-service"
+import { deleteBooking, getBookings, updateBooking, updateGuest } from "./data-service"
+import { redirect } from "next/navigation"
 
 export async function signInAction() {
   await signIn("google", { redirectTo: "/account" })
@@ -50,4 +51,29 @@ export async function deleteReservationAction(bookingId) {
   await deleteBooking(bookingId)
 
   revalidatePath("/account/reservations")
+}
+
+
+export async function updateReservationAction(formData) {
+  const session = await auth()
+  if (!session) {
+    throw new Error("User not authenticated")
+  }
+  const { bookingId: bId, numGuests, observations } = Object.fromEntries(formData)
+  const bookingId = parseInt(bId)
+
+  const guestBookings = await getBookings(session.user.id)
+  const bookingToUpdate = guestBookings.find(booking => booking.id == bookingId)
+
+  if (!bookingToUpdate) {
+    throw new Error("Booking not found or does not belong to the user.")
+  }
+
+
+  await updateBooking(bookingId, { numGuests, observations })
+
+  revalidatePath("/account/reservations/edit/" + bookingId)
+  revalidatePath("/account/reservations")
+
+  redirect("/account/reservations")
 }
