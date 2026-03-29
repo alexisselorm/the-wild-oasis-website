@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { auth, signIn, signOut } from "./auth"
-import { updateGuest } from "./data-service"
+import { deleteBooking, getBookings, updateGuest } from "./data-service"
 
 export async function signInAction() {
   await signIn("google", { redirectTo: "/account" })
@@ -32,4 +32,22 @@ export async function updateProfileAction(formData) {
   await updateGuest(session.user.id, updateData)
 
   revalidatePath("/account/profile")
+}
+
+export async function deleteReservationAction(bookingId) {
+  const session = await auth()
+  if (!session) {
+    throw new Error("User not authenticated")
+  }
+
+  const guestBookings = await getBookings(session.user.id)
+  const bookingToDelete = guestBookings.find(booking => booking.id === bookingId)
+
+  if (!bookingToDelete) {
+    throw new Error("Booking not found or does not belong to the user.")
+  }
+
+  await deleteBooking(bookingId)
+
+  revalidatePath("/account/reservations")
 }
