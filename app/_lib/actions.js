@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { auth, signIn, signOut } from "./auth"
-import { deleteBooking, getBookings, updateBooking, updateGuest } from "./data-service"
+import { createBooking, deleteBooking, getBookings, updateBooking, updateGuest } from "./data-service"
 import { redirect } from "next/navigation"
 
 export async function signInAction() {
@@ -76,4 +76,32 @@ export async function updateReservationAction(formData) {
   revalidatePath("/account/reservations")
 
   redirect("/account/reservations")
+}
+
+export async function createReservationAction(bookingData, formData) {
+  const session = await auth()
+  if (!session) {
+    throw new Error("User not authenticated")
+  }
+
+  const newBookingData = {
+    ...bookingData,
+    guestId: session.user.id,
+    numGuests: Number(formData.get("numGuests")),
+    observations: formData.get("observations").slice(0, 500), // Limit observations to 500 characters
+    extrasPrice: 0,
+    totalPrice: bookingData.cabinPrice,
+    isPaid: false,
+    hasBreakfast: false,
+    status: "unconfirmed"
+  }
+  // Process formData and create reservation logic here
+  // For example, you might extract the necessary fields and call a service function to create the reservation
+  await createBooking(newBookingData)
+
+  revalidatePath("/account/reservations")
+  revalidatePath(`/cabins/${bookingData.cabinId}`)
+
+  redirect("/cabins/thankyou")
+
 }

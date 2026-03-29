@@ -23,7 +23,7 @@ function DateSelector({ settings, bookedDates, cabin }) {
   const { regularPrice, discount } = cabin
   const numNights = differenceInDays(displayRange.to, displayRange.from)
   const cabinPrice = numNights * (regularPrice - discount)
-  const curDate = new Date()
+  // const curDate = new Date()
   // SETTINGS
   const { minBookingLength, maxBookingLength } = settings
 
